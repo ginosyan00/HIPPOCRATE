@@ -1,14 +1,12 @@
-import dotenv from 'dotenv';
-
-// Load environment variables
-dotenv.config();
+// Load environment variables from the project root .env
+import './env.js';
 
 /**
  * Application Configuration
  */
 export const config = {
   // Server
-  port: process.env.PORT || 5000,
+  port: process.env.PORT || 4000,
   nodeEnv: process.env.NODE_ENV || 'development',
 
   // JWT

@@ -29,8 +29,8 @@
 ### Установка и запуск (одна команда)
 
 ```bash
-pnpm run setup  # зависимости, .env (со случайным JWT_SECRET), миграции, тестовые данные
-pnpm run dev    # backend (http://localhost:5000) + frontend (http://localhost:5173)
+pnpm run setup  # зависимости, общий .env в корне (со случайным JWT_SECRET), миграции, тестовые данные
+pnpm run dev    # backend (http://localhost:4000) + frontend (http://localhost:5173)
 ```
 
 Полезные команды:
@@ -41,9 +41,15 @@ pnpm run dev    # backend (http://localhost:5000) + frontend (http://localhost:5
 | `pnpm run db:studio` | Prisma Studio — просмотр БД |
 | `pnpm run dev:backend` / `pnpm run dev:frontend` | Запуск по отдельности |
 
+### Переменные окружения
+
+Один общий файл **`.env` в корне проекта** — его читают и backend, и frontend
+(шаблон: `.env.example`). Backend — порт `4000`, `VITE_API_URL` автоматически следует за `PORT`.
+В браузер попадают только переменные с префиксом `VITE_`.
+
 ### Проверка работы
 
-1. Backend: http://localhost:5000/health
+1. Backend: http://localhost:4000/health
 2. Frontend: http://localhost:5173
 
 ### Тестовые аккаунты (только для разработки)

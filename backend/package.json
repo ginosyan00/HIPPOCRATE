@@ -7,15 +7,15 @@
   "scripts": {
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
-    "prisma:generate": "prisma generate",
-    "prisma:migrate": "prisma migrate dev",
-    "prisma:studio": "prisma studio",
+    "prisma:generate": "dotenv -e ../.env -- prisma generate",
+    "prisma:migrate": "dotenv -e ../.env -- prisma migrate dev",
+    "prisma:studio": "dotenv -e ../.env -- prisma studio",
     "db:seed": "node prisma/seed.js",
     "lint": "eslint src/**/*.js",
     "lint:fix": "eslint src/**/*.js --fix",
     "format": "prettier --write \"src/**/*.js\"",
-    "setup": "node scripts/setup-env.js && prisma generate && prisma migrate deploy && node prisma/seed.js",
-    "prisma:deploy": "prisma migrate deploy"
+    "setup": "node scripts/setup-env.js && pnpm run prisma:generate && pnpm run prisma:deploy && pnpm run db:seed",
+    "prisma:deploy": "dotenv -e ../.env -- prisma migrate deploy"
   },
   "keywords": [
     "dental",
@@ -36,6 +36,7 @@
     "uuid": "^13.0.0"
   },
   "devDependencies": {
+    "dotenv-cli": "^11.1.0",
     "eslint": "^8.55.0",
     "nodemon": "^3.0.2",
     "prettier": "^3.1.1",

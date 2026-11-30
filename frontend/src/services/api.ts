@@ -1,15 +1,10 @@
 import axios from 'axios';
 
 /**
- * Get API Base URL
- * Автоматически определяет API URL на основе текущего host
- * - Если frontend на localhost → API на localhost:5000
- * - Если frontend на IP (192.168.x.x) → API на том же IP:5000
- */
-/**
- * Origin of the backend server, without /api/v1 (e.g. http://localhost:5000).
+ * Origin of the backend server, without /api/v1 (e.g. http://localhost:4000).
  * Used for API calls and for static files served from /uploads.
- * Source: VITE_API_URL (frontend/.env); fallback: same host as the frontend, port 5000.
+ * Source: VITE_API_URL (root .env); fallback: same host as the frontend, port 4000
+ * (so the app also works when opened by LAN IP, e.g. 192.168.x.x).
  */
 export function getServerBaseURL(): string {
   const fromEnv = import.meta.env.VITE_API_URL as string | undefined;
@@ -18,7 +13,7 @@ export function getServerBaseURL(): string {
   }
   const host = window.location.hostname;
   // Если frontend открыт по IP (192.168.x.x и т.п.) — API на том же IP
-  return `http://${host === '127.0.0.1' ? 'localhost' : host}:5000`;
+  return `http://${host === '127.0.0.1' ? 'localhost' : host}:4000`;
 }
 
 function getApiBaseURL(): string {

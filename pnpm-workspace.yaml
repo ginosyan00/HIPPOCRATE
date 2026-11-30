@@ -1,0 +1,11 @@
+packages:
+  - backend
+  - frontend
+
+# pnpm blocks dependency build scripts by default — allow only the ones the project needs
+allowBuilds:
+  bcrypt: true
+  prisma: true
+  '@prisma/client': true
+  '@prisma/engines': true
+  esbuild: true

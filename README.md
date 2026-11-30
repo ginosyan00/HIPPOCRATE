@@ -23,23 +23,23 @@
 ### Требования
 
 - **Node.js 20 LTS**
-- **npm** (поставляется с Node.js)
+- **pnpm 10+** (`npm i -g pnpm` или `corepack enable`)
 - **SQLite** (встроенная, не требует установки)
 
 ### Установка и запуск (одна команда)
 
 ```bash
-npm run setup   # зависимости, .env (со случайным JWT_SECRET), миграции, тестовые данные
-npm run dev     # backend (http://localhost:5000) + frontend (http://localhost:5173)
+pnpm run setup  # зависимости, .env (со случайным JWT_SECRET), миграции, тестовые данные
+pnpm run dev    # backend (http://localhost:5000) + frontend (http://localhost:5173)
 ```
 
 Полезные команды:
 
 | Команда | Что делает |
 |---|---|
-| `npm run db:seed` | Пересоздать тестовые данные (все данные в dev.db удаляются) |
-| `npm run db:studio` | Prisma Studio — просмотр БД |
-| `npm run dev:backend` / `npm run dev:frontend` | Запуск по отдельности |
+| `pnpm run db:seed` | Пересоздать тестовые данные (все данные в dev.db удаляются) |
+| `pnpm run db:studio` | Prisma Studio — просмотр БД |
+| `pnpm run dev:backend` / `pnpm run dev:frontend` | Запуск по отдельности |
 
 ### Проверка работы
 
@@ -48,7 +48,7 @@ npm run dev     # backend (http://localhost:5000) + frontend (http://localhost:5
 
 ### Тестовые аккаунты (только для разработки)
 
-Создаются командой `npm run db:seed` (`backend/prisma/seed.js`).
+Создаются командой `pnpm run db:seed` (`backend/prisma/seed.js`).
 
 | Роль | Email | Пароль | Что внутри |
 |---|---|---|---|
@@ -216,15 +216,15 @@ hippocrate/
 ```bash
 # Backend
 cd backend
-npm run dev              # Dev сервер
-npm run prisma:studio    # Prisma Studio (GUI для БД)
-npm run lint             # Проверить код
+pnpm run dev              # Dev сервер
+pnpm run prisma:studio    # Prisma Studio (GUI для БД)
+pnpm run lint             # Проверить код
 
 # Frontend
 cd frontend
-npm run dev              # Dev сервер
-npm run build            # Production build
-npm run lint             # Проверить код
+pnpm run dev              # Dev сервер
+pnpm run build            # Production build
+pnpm run lint             # Проверить код
 ```
 
 ---

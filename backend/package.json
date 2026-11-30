@@ -11,10 +11,11 @@
     "prisma:migrate": "prisma migrate dev",
     "prisma:studio": "prisma studio",
     "db:seed": "node prisma/seed.js",
-    "create:test-clients": "node create-test-clients.js",
     "lint": "eslint src/**/*.js",
     "lint:fix": "eslint src/**/*.js --fix",
-    "format": "prettier --write \"src/**/*.js\""
+    "format": "prettier --write \"src/**/*.js\"",
+    "setup": "node scripts/setup-env.js && prisma generate && prisma migrate deploy && node prisma/seed.js",
+    "prisma:deploy": "prisma migrate deploy"
   },
   "keywords": [
     "dental",
@@ -36,9 +37,11 @@
   },
   "devDependencies": {
     "eslint": "^8.55.0",
-    "latest": "^0.2.0",
     "nodemon": "^3.0.2",
     "prettier": "^3.1.1",
     "prisma": "^6.19.0"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.js"
   }
 }

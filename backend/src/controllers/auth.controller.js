@@ -53,6 +53,21 @@ export async function login(req, res, next) {
 
     successResponse(res, result, 200);
   } catch (error) {
+    // Map known auth failures to proper client errors (otherwise they surface as 500).
+    // 401 is intentionally not used here: the frontend treats 401 as "session expired" and redirects.
+    const msg = error.message || '';
+    if (msg === 'Invalid email or password') {
+      return errorResponse(res, 'INVALID_CREDENTIALS', msg, 400);
+    }
+    if (msg.includes('pending approval')) {
+      return errorResponse(res, 'ACCOUNT_PENDING', msg, 403);
+    }
+    if (msg.includes('suspended')) {
+      return errorResponse(res, 'ACCOUNT_SUSPENDED', msg, 403);
+    }
+    if (msg.includes('rejected')) {
+      return errorResponse(res, 'ACCOUNT_REJECTED', msg, 403);
+    }
     next(error);
   }
 }

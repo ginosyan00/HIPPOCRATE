@@ -4,6 +4,7 @@ import { Patient } from '../../types/api.types';
 import { Spinner } from '../common';
 import { PatientDetailsModal } from './PatientDetailsModal';
 import searchIcon from '../../assets/icons/search.svg';
+import { getServerBaseURL } from '../../services/api';
 
 /**
  * PatientListItem Component
@@ -22,20 +23,8 @@ const PatientListItem: React.FC<{
     if (!avatarPath) return null;
     if (avatarPath.startsWith('http')) return avatarPath;
     
-    // Получаем base URL для API
-    const getApiBaseURL = () => {
-      if (import.meta.env.VITE_API_URL) {
-        return import.meta.env.VITE_API_URL.replace('/api/v1', '');
-      }
-      const host = window.location.hostname;
-      const protocol = window.location.protocol;
-      if (host === 'localhost' || host === '127.0.0.1') {
-        return 'http://localhost:5000';
-      }
-      return `http://${host}:5000`;
-    };
     
-    const baseURL = getApiBaseURL();
+    const baseURL = getServerBaseURL();
     return `${baseURL}/uploads/${avatarPath}`;
   };
   

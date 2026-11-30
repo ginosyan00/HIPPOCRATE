@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Message, Conversation } from '../../services/chat.service';
 import { useAuthStore } from '../../store/useAuthStore';
 import { useDeleteMessage } from '../../hooks/useChat';
+import { getServerBaseURL } from '../../services/api';
 
 interface ChatMessageProps {
   message: Message;
@@ -257,12 +258,12 @@ export const ChatMessage: React.FC<ChatMessageProps> = ({
           {message.imageUrl && (
             <div className="mb-2 rounded-lg overflow-hidden max-w-sm">
               <img
-                src={`http://localhost:5000${message.imageUrl}`}
+                src={`${getServerBaseURL()}${message.imageUrl}`}
                 alt="Изображение"
                 className="w-full h-auto object-cover cursor-pointer hover:opacity-90 transition-opacity"
                 onClick={() => {
                   // Открываем изображение в полном размере
-                  window.open(`http://localhost:5000${message.imageUrl}`, '_blank');
+                  window.open(`${getServerBaseURL()}${message.imageUrl}`, '_blank');
                 }}
                 onError={(e) => {
                   // Fallback если изображение не загрузилось

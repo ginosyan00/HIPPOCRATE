@@ -26,28 +26,53 @@
 - **npm** (поставляется с Node.js)
 - **SQLite** (встроенная, не требует установки)
 
-### Установка
+### Установка и запуск (одна команда)
 
 ```bash
-# 1. Backend
-cd backend
-npm install
-npm run prisma:generate
-npm run prisma:migrate
-npm run dev
-# Backend: http://localhost:5000
-
-# 2. Frontend (в новом терминале)
-cd frontend
-npm install
-npm run dev
-# Frontend: http://localhost:5173
+npm run setup   # зависимости, .env (со случайным JWT_SECRET), миграции, тестовые данные
+npm run dev     # backend (http://localhost:5000) + frontend (http://localhost:5173)
 ```
+
+Полезные команды:
+
+| Команда | Что делает |
+|---|---|
+| `npm run db:seed` | Пересоздать тестовые данные (все данные в dev.db удаляются) |
+| `npm run db:studio` | Prisma Studio — просмотр БД |
+| `npm run dev:backend` / `npm run dev:frontend` | Запуск по отдельности |
 
 ### Проверка работы
 
 1. Backend: http://localhost:5000/health
 2. Frontend: http://localhost:5173
+
+### Тестовые аккаунты (только для разработки)
+
+Создаются командой `npm run db:seed` (`backend/prisma/seed.js`).
+
+| Роль | Email | Пароль | Что внутри |
+|---|---|---|---|
+| ADMIN | admin@hippocrates.am | `Admin@2026` | Администратор платформы, одобрение партнёров |
+| CLINIC | clinic@smiledental.am | `Clinic@2026` | Smile Dental Center, Ереван (4 врача) |
+| CLINIC | clinic@dentex.am | `Clinic@2026` | Dentex Clinic, Гюмри (3 врача) |
+| CLINIC | clinic@whitetooth.am | `Clinic@2026` | White Tooth, Ванадзор (2 врача) |
+| DOCTOR | anna.sargsyan@smiledental.am | `Doctor@2026` | Терапевт, Smile Dental |
+| DOCTOR | david.hakobyan@smiledental.am | `Doctor@2026` | Хирург-имплантолог, Smile Dental |
+| DOCTOR | mariam.grigoryan@smiledental.am | `Doctor@2026` | Ортодонт, Smile Dental |
+| DOCTOR | karen.mkrtchyan@smiledental.am | `Doctor@2026` | Ортопед, Smile Dental |
+| DOCTOR | gor.avetisyan@dentex.am | `Doctor@2026` | Стоматолог общей практики, Dentex |
+| DOCTOR | narine.ghazaryan@dentex.am | `Doctor@2026` | Хирург, Dentex |
+| DOCTOR | tigran.ohanyan@dentex.am | `Doctor@2026` | Ортопед, Dentex — **в отпуске** (SUSPENDED) |
+| DOCTOR | ani.martirosyan@whitetooth.am | `Doctor@2026` | Эстетист, White Tooth |
+| DOCTOR | vahan.harutyunyan@whitetooth.am | `Doctor@2026` | Ортодонт, White Tooth |
+| PATIENT | patient@hippocrates.am | `Patient@2026` | Пациент двух клиник (Smile + Dentex), есть чат |
+| PATIENT | elena@hippocrates.am | `Patient@2026` | Пациент Smile Dental |
+| PATIENT | artashes@hippocrates.am | `Patient@2026` | Пациент White Tooth |
+| PARTNER | partner@pharmalife.am | `Partner@2026` | Аптека PharmaLife (активен) |
+| PARTNER | lab@dentalab.am | `Partner@2026` | Лаборатория — **ожидает одобрения**, вход невозможен до одобрения ADMIN |
+
+Также в базе: ~490 приёмов (45 дней назад → 14 дней вперёд, с суммами в AMD), категории лечения,
+расписания врачей, уведомления, чаты и ежедневные советы на все 365 дней.
 
 ---
 

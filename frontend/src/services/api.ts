@@ -6,36 +6,23 @@ import axios from 'axios';
  * - Если frontend на localhost → API на localhost:5000
  * - Если frontend на IP (192.168.x.x) → API на том же IP:5000
  */
+/**
+ * Origin of the backend server, without /api/v1 (e.g. http://localhost:5000).
+ * Used for API calls and for static files served from /uploads.
+ * Source: VITE_API_URL (frontend/.env); fallback: same host as the frontend, port 5000.
+ */
+export function getServerBaseURL(): string {
+  const fromEnv = import.meta.env.VITE_API_URL as string | undefined;
+  if (fromEnv) {
+    return fromEnv.replace(/\/+$/, '').replace(/\/api\/v1$/, '');
+  }
+  const host = window.location.hostname;
+  // Если frontend открыт по IP (192.168.x.x и т.п.) — API на том же IP
+  return `http://${host === '127.0.0.1' ? 'localhost' : host}:5000`;
+}
+
 function getApiBaseURL(): string {
-  let baseURL: string;
-  
-  // Если указан в env, используем его
-  if (import.meta.env.VITE_API_URL) {
-    baseURL = import.meta.env.VITE_API_URL;
-  } else {
-    // Определяем текущий host
-    const host = window.location.hostname;
-    
-    // Если это localhost или 127.0.0.1
-    if (host === 'localhost' || host === '127.0.0.1') {
-      baseURL = 'http://localhost:5000';
-    } else {
-      // Если это IP адрес (192.168.x.x, 10.x.x.x, etc.)
-      // Используем тот же IP для API
-      // Всегда используем http:// для API (backend работает на HTTP)
-      baseURL = `http://${host}:5000`;
-    }
-  }
-  
-  // Всегда добавляем /api/v1 если его нет
-  if (!baseURL.endsWith('/api/v1')) {
-    // Убираем trailing slash если есть
-    baseURL = baseURL.replace(/\/+$/, '');
-    // Добавляем /api/v1
-    baseURL = `${baseURL}/api/v1`;
-  }
-  
-  return baseURL;
+  return `${getServerBaseURL()}/api/v1`;
 }
 
 // Получаем API base URL

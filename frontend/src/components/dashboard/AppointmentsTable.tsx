@@ -13,6 +13,7 @@ import clockIcon from '../../assets/icons/clock.svg';
 import checkIcon from '../../assets/icons/check.svg';
 import xIcon from '../../assets/icons/x.svg';
 import mapPinIcon from '../../assets/icons/map-pin.svg';
+import { getServerBaseURL } from '../../services/api';
 
 interface AppointmentsTableProps {
   appointments: Appointment[];
@@ -274,18 +275,7 @@ export const AppointmentsTable: React.FC<AppointmentsTableProps> = ({
     if (avatar.startsWith('data:image/') || avatar.startsWith('http')) {
       return avatar;
     }
-    // Если это путь к файлу, формируем полный URL
-    const getApiBaseURL = () => {
-      if (import.meta.env.VITE_API_URL) {
-        return import.meta.env.VITE_API_URL.replace('/api/v1', '');
-      }
-      const host = window.location.hostname;
-      if (host === 'localhost' || host === '127.0.0.1') {
-        return 'http://localhost:5000';
-      }
-      return `http://${host}:5000`;
-    };
-    const baseURL = getApiBaseURL();
+    const baseURL = getServerBaseURL();
     return `${baseURL}/uploads/${avatar}`;
   };
 

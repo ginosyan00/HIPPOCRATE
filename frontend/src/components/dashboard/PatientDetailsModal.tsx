@@ -2,6 +2,7 @@ import React from 'react';
 import { Modal } from '../common';
 import { Patient } from '../../types/api.types';
 import { format } from 'date-fns';
+import { getServerBaseURL } from '../../services/api';
 
 interface PatientDetailsModalProps {
   isOpen: boolean;
@@ -33,18 +34,8 @@ export const PatientDetailsModal: React.FC<PatientDetailsModalProps> = ({
     if (!avatarPath) return null;
     if (avatarPath.startsWith('http')) return avatarPath;
     
-    const getApiBaseURL = () => {
-      if (import.meta.env.VITE_API_URL) {
-        return import.meta.env.VITE_API_URL.replace('/api/v1', '');
-      }
-      const host = window.location.hostname;
-      if (host === 'localhost' || host === '127.0.0.1') {
-        return 'http://localhost:5000';
-      }
-      return `http://${host}:5000`;
-    };
     
-    const baseURL = getApiBaseURL();
+    const baseURL = getServerBaseURL();
     return `${baseURL}/uploads/${avatarPath}`;
   };
 

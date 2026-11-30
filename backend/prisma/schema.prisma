@@ -69,6 +69,8 @@ model User {
   specialization String?     // Только для DOCTOR
   licenseNumber  String?     // Номер лицензии
   experience     Int?        // Опыт работы (лет)
+  bufferTime     Int?        // Буфер между приёмами (минуты)
+  breakInterval  Int?        // Интервал перерыва (минуты)
   
   // Partner-specific fields
   organizationName String?   // Название организации
@@ -208,6 +210,8 @@ model ClinicSettings {
   notifyNewAppointments      Boolean @default(true)           // Уведомления о новых заявках
   notifyCancellations       Boolean @default(true)           // Уведомления об отменах
   notifyConfirmations       Boolean @default(true)           // Уведомления о подтверждениях
+  defaultBufferTime         Int     @default(0)              // Буфер между приёмами по умолчанию (минуты)
+  analyticsPasswordHash     String?                          // Пароль для доступа к аналитике
   
   createdAt             DateTime  @default(now())
   updatedAt             DateTime  @updatedAt
@@ -368,3 +372,23 @@ model DoctorTreatmentCategory {
   @@map("doctor_treatment_categories")
 }
 
+// ============================================
+// DAILY ADVICE (Ежедневный совет)
+// ============================================
+
+model DailyAdvice {
+  id        String   @id @default(uuid())
+  dayOfYear Int      // День года (1-365)
+  title     String?
+  content   String
+  language  String   @default("ru") // ru | en | am
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([dayOfYear, language])
+  @@index([dayOfYear])
+  @@index([language])
+  @@index([isActive])
+  @@map("daily_advice")
+}

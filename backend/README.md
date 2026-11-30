@@ -3,21 +3,11 @@
 ## 🚀 Быстрый старт
 
 ```bash
-# Установка зависимостей
-npm install
+# Из корня проекта: зависимости, общий .env, миграции, тестовые данные
+pnpm run setup
 
-# Настройка .env
-cp .env.example .env
-# Отредактируйте .env файл
-
-# Генерация Prisma Client
-npm run prisma:generate
-
-# Применение миграций
-npm run prisma:migrate
-
-# Запуск dev сервера
-npm run dev
+# Запуск dev сервера (http://localhost:4000)
+pnpm run dev
 ```
 
 ## 📁 Структура проекта
@@ -36,7 +26,7 @@ backend/
 │   └── server.js       # Server entry point
 ├── prisma/
 │   └── schema.prisma   # Database schema
-├── .env                # Environment variables
+├── (../.env)           # Общий .env в корне проекта
 └── package.json
 ```
 
@@ -44,23 +34,23 @@ backend/
 
 ```bash
 # Development
-npm run dev              # Запустить dev сервер (nodemon)
-npm start                # Запустить production сервер
+pnpm run dev              # Запустить dev сервер (nodemon)
+pnpm start               # Запустить production сервер
 
 # Database
-npm run prisma:generate  # Генерация Prisma Client
-npm run prisma:migrate   # Применить миграции
-npm run prisma:studio    # Открыть Prisma Studio
+pnpm run prisma:generate  # Генерация Prisma Client
+pnpm run prisma:migrate   # Применить миграции
+pnpm run prisma:studio    # Открыть Prisma Studio
 
 # Code Quality
-npm run lint             # Проверить код
-npm run lint:fix         # Исправить код автоматически
-npm run format           # Форматирование (Prettier)
+pnpm run lint             # Проверить код
+pnpm run lint:fix         # Исправить код автоматически
+pnpm run format           # Форматирование (Prettier)
 ```
 
 ## 🔑 Переменные окружения
 
-См. `.env.example` для списка всех переменных.
+См. `../.env.example` (в корне проекта) для списка всех переменных.
 
 **Критичные:**
 - `DATABASE_URL` - путь к SQLite файлу

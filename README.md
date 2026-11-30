@@ -30,7 +30,7 @@
 
 ```bash
 pnpm run setup  # зависимости, общий .env в корне (со случайным JWT_SECRET), миграции, тестовые данные
-pnpm run dev    # backend (http://localhost:4000) + frontend (http://localhost:5173)
+pnpm run dev    # backend (http://localhost:4001) + frontend (http://localhost:5173)
 ```
 
 Полезные команды:
@@ -44,12 +44,12 @@ pnpm run dev    # backend (http://localhost:4000) + frontend (http://localhost:5
 ### Переменные окружения
 
 Один общий файл **`.env` в корне проекта** — его читают и backend, и frontend
-(шаблон: `.env.example`). Backend — порт `4000`, `VITE_API_URL` автоматически следует за `PORT`.
+(шаблон: `.env.example`). Backend — порт `4001`, `VITE_API_URL` автоматически следует за `PORT`.
 В браузер попадают только переменные с префиксом `VITE_`.
 
 ### Проверка работы
 
-1. Backend: http://localhost:4000/health
+1. Backend: http://localhost:4001/health
 2. Frontend: http://localhost:5173
 
 ### Тестовые аккаунты (только для разработки)

@@ -6,7 +6,7 @@ import './env.js';
  */
 export const config = {
   // Server
-  port: process.env.PORT || 4000,
+  port: process.env.PORT || 4001,
   nodeEnv: process.env.NODE_ENV || 'development',
 
   // JWT

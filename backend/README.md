@@ -6,7 +6,7 @@
 # Из корня проекта: зависимости, общий .env, миграции, тестовые данные
 pnpm run setup
 
-# Запуск dev сервера (http://localhost:4000)
+# Запуск dev сервера (http://localhost:4001)
 pnpm run dev
 ```
 

@@ -1,9 +1,9 @@
 import axios from 'axios';
 
 /**
- * Origin of the backend server, without /api/v1 (e.g. http://localhost:4000).
+ * Origin of the backend server, without /api/v1 (e.g. http://localhost:4001).
  * Used for API calls and for static files served from /uploads.
- * Source: VITE_API_URL (root .env); fallback: same host as the frontend, port 4000
+ * Source: VITE_API_URL (root .env); fallback: same host as the frontend, port 4001
  * (so the app also works when opened by LAN IP, e.g. 192.168.x.x).
  */
 export function getServerBaseURL(): string {
@@ -13,7 +13,7 @@ export function getServerBaseURL(): string {
   }
   const host = window.location.hostname;
   // Если frontend открыт по IP (192.168.x.x и т.п.) — API на том же IP
-  return `http://${host === '127.0.0.1' ? 'localhost' : host}:4000`;
+  return `http://${host === '127.0.0.1' ? 'localhost' : host}:4001`;
 }
 
 function getApiBaseURL(): string {
